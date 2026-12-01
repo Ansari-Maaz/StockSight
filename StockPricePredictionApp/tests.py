@@ -444,3 +444,10 @@ class LinkPreviewTests(TestCase):
         self.assertContains(response, 'og:logo')
         self.assertContains(response, 'stocksight-thumbnail.png')
         self.assertContains(response, '"publisher"')
+
+
+class RichPreviewTests(TestCase):
+    def test_rich_preview_fields(self):
+        response = self.client.get("/")
+        self.assertContains(response, 'og:site_name" content="StockSight"')
+        self.assertContains(response, 'og:image:type" content="image/png"')
